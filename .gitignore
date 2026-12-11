@@ -1,0 +1,33 @@
+# --- PulseStream database (generated data and the admin password hash) ---
+pulsestream.db
+pulsestream.db-wal
+pulsestream.db-shm
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+
+# --- Streamlit ---
+# Keeps local secrets out of git. The theme file .streamlit/config.toml is NOT ignored.
+.streamlit/secrets.toml
+
+# --- Exported data ---
+*.csv
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+# Tested together on Python 3.10 - 3.12
+streamlit==1.41.1
+streamlit-echarts==0.4.0
+pandas==2.2.3
+Faker==33.1.0
