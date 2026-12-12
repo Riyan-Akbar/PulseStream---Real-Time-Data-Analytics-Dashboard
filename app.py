@@ -21,7 +21,7 @@ import database
 import processor
 from generator import EventGenerator
 
-st.set_page_config(page_title=f"{config.APP_TITLE} Analytics", page_icon="⚡", layout="wide")
+st.set_page_config(page_title=f"{config.APP_TITLE} Analytics", layout="wide")
 
 BASE_STYLE = """
 <style>
@@ -153,7 +153,7 @@ def logout_user():
 def render_login():
     _, middle, _ = st.columns([1, 1.2, 1])
     with middle:
-        st.markdown(f"## ⚡ {config.APP_TITLE}")
+        st.markdown(f"## {config.APP_TITLE}")
         st.caption("Real-time e-commerce analytics · Administrator login")
         with st.form("login_form"):
             username = st.text_input("Username")
@@ -173,7 +173,7 @@ def render_login():
 
 def render_sidebar():
     with st.sidebar:
-        st.markdown(f"### ⚡ {config.APP_TITLE}")
+        st.markdown(f"### {config.APP_TITLE}")
         st.caption(f"Signed in as **{st.session_state['admin_user']}**")
         st.toggle(
             "🌙 Dark mode",
@@ -727,7 +727,7 @@ def main():
         return
 
     render_sidebar()
-    st.title(f"⚡ {config.APP_TITLE}")
+    st.title(f"{config.APP_TITLE}")
     st.caption("Near-real-time e-commerce analytics · synthetic data · INR")
 
     tab_live, tab_history, tab_status = st.tabs(
