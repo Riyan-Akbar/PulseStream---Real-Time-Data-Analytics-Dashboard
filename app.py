@@ -176,7 +176,7 @@ def render_sidebar():
         st.markdown(f"### {config.APP_TITLE}")
         st.caption(f"Signed in as **{st.session_state['admin_user']}**")
         st.toggle(
-            "🌙 Dark mode",
+            "Dark mode",
             value=st.session_state.get("theme_dark", False),
             key="dark_mode_toggle",
             on_change=lambda: st.session_state.update(theme_dark=st.session_state["dark_mode_toggle"]),
@@ -199,10 +199,10 @@ def render_sidebar():
             "The event generation rate is set separately in the Live Analytics tab."
         )
         if not st.session_state["auto_refresh"]:
-            st.button("🔄 Refresh now", use_container_width=True)
+            st.button("Refresh now", use_container_width=True)
 
         st.divider()
-        with st.expander("🔑 Change Password"):
+        with st.expander("Change Password"):
             with st.form("change_password_form", clear_on_submit=True):
                 current = st.text_input("Current password", type="password")
                 new = st.text_input("New password", type="password")
@@ -220,7 +220,7 @@ def render_sidebar():
                     st.error(message)
                     st.toast(message, icon="❌")
 
-        if st.button("🚪 Logout", use_container_width=True):
+        if st.button("Logout", use_container_width=True):
             logout_user()
             flash("success", "Logged out successfully.")
             st.rerun()
@@ -239,19 +239,19 @@ def run_periodically(func):
 def trigger_burst(generator):
     """Button callback: start a sale traffic burst."""
     if not generator.snapshot()["running"]:
-        st.toast("Start the generator first, then trigger a burst.", icon="⚠️")
+        st.toast("Start the generator first, then trigger a burst.", icon="")
         return
     intensity = st.session_state["burst_intensity"]
     duration = st.session_state["burst_duration"]
     generator.start_burst(intensity, duration)
-    st.toast(f"Sale burst started: ×{intensity} for {duration}s", icon="🔥")
+    st.toast(f"Sale burst started: ×{intensity} for {duration}s", icon="")
 
 
 def render_generator_controls(generator):
     """Start/stop, rate and burst controls. Lives OUTSIDE the refreshing fragment."""
     snap = generator.snapshot()
     with st.container(border=True):
-        st.markdown("**⚙️ Event generator controls**")
+        st.markdown("**Event generator controls**")
         row1 = st.columns([1.2, 1.4, 1.4])
         with row1[0]:
             start_col, stop_col = st.columns(2)
@@ -265,7 +265,7 @@ def render_generator_controls(generator):
                        value=config.DEFAULT_BATCH_SIZE, key="gen_batch")
 
         row2 = st.columns([1.2, 1.4, 1.4])
-        row2[0].button("🔥 Simulate sale burst", on_click=trigger_burst, args=(generator,),
+        row2[0].button("Simulate sale burst", on_click=trigger_burst, args=(generator,),
                        type="primary", use_container_width=True)
         row2[1].slider("Burst intensity (× batch size)", *config.BURST_INTENSITY_RANGE,
                        value=config.DEFAULT_BURST_INTENSITY, key="burst_intensity")
@@ -283,22 +283,22 @@ def render_generator_banner(snap):
     )
     if snap["bursting"]:
         st.markdown(
-            f"<div class='burst-banner'>🔥 SALE TRAFFIC BURST ACTIVE · ×{snap['burst_intensity']} intensity · "
+            f"<div class='burst-banner'>SALE TRAFFIC BURST ACTIVE · ×{snap['burst_intensity']} intensity · "
             f"{snap['burst_remaining']:.0f}s remaining · now generating "
             f"{snap['batch_size'] * snap['burst_intensity']} events every {snap['interval']}s</div>",
             unsafe_allow_html=True,
         )
     elif snap["running"]:
         st.markdown(
-            f"<div class='gen-banner'>🟢 <b>Generator running</b>: {snap['batch_size']} events every "
-            f"{snap['interval']}s &nbsp;|&nbsp; 🖥️ <b>Dashboard refresh</b>: {refresh_text} "
+            f"<div class='gen-banner'><b>Generator running</b>: {snap['batch_size']} events every "
+            f"{snap['interval']}s &nbsp;|&nbsp; <b>Dashboard refresh</b>: {refresh_text} "
             f"(display only)</div>",
             unsafe_allow_html=True,
         )
     else:
         st.markdown(
-            f"<div class='gen-banner'>🟡 <b>Generator stopped</b> - no new events &nbsp;|&nbsp; "
-            f"🖥️ <b>Dashboard refresh</b>: {refresh_text}</div>",
+            f"<div class='gen-banner'><b>Generator stopped</b> - no new events &nbsp;|&nbsp; "
+            f"<b>Dashboard refresh</b>: {refresh_text}</div>",
             unsafe_allow_html=True,
         )
 
@@ -474,7 +474,7 @@ def render_historical_tab():
         max_value=max(max_date, date.today()),
         key="hist_range",
     )
-    if top[1].button("🔄 Reload data", help="Historical results are cached for 30 seconds."):
+    if top[1].button("Reload data", help="Historical results are cached for 30 seconds."):
         load_historical.clear()
     if not isinstance(chosen, (tuple, list)) or len(chosen) != 2:
         st.info("Select both a start date and an end date.")
@@ -731,7 +731,7 @@ def main():
     st.caption("Near-real-time e-commerce analytics · synthetic data · INR")
 
     tab_live, tab_history, tab_status = st.tabs(
-        ["📈 Live Analytics", "🗂️ Historical Data", "🩺 System Status"]
+        ["Live Analytics", "Historical Data", "System Status"]
     )
     with tab_live:
         render_live_tab(generator)

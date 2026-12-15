@@ -9,10 +9,10 @@ from datetime import datetime
 import pandas as pd
 
 EVENT_LABELS = {
-    "view": "👁️ View",
-    "add_to_cart": "🛒 Add to cart",
-    "purchase": "✅ Purchase",
-    "return": "↩️ Return",
+    "view": "View",
+    "add_to_cart": "Add to cart",
+    "purchase": "Purchase",
+    "return": "Return",
 }
 
 
@@ -160,7 +160,8 @@ def prepare_daily(daily, start_date, end_date):
     """One row per calendar day in the range (missing days become zeros)."""
     all_days = pd.date_range(start_date, end_date).strftime("%Y-%m-%d")
     if daily.empty:
-        daily = pd.DataFrame({"event_date": []})
+        daily = pd.DataFrame({"event_date": []}) 
+        """ daily_table can be improved because empty-data handling could be improved by creating all expected columns with zero values. """
     filled = (
         daily.set_index("event_date")
         .reindex(all_days, fill_value=0)
